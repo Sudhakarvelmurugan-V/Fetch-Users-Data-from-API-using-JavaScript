@@ -1,52 +1,55 @@
 // Fetch Users Data using .then() and .catch()
+// API Endpoint:
+
+const Url = "https://jsonplaceholder.typicode.com/users"
 
 // Make HTTP request:
 
-// fetch("https://jsonplaceholder.typicode.com/users")
-
+fetch(Url)
 
 // Convert response to JSON:
 
-// .then((response) => {
-//     return response.json();
-// })
+.then((response) => {
+    return response.json();
+})
 
 // Get and display users data:
 
-// .then((data) => {
-//     console.log(data);
-// })
+.then((data) => {
+    console.log(data);
+})
 
 // Handle Errors:
 
-// .catch((error) => {
-//     console.log(error);
-// });
+.catch((error) => {
+    console.log(error);
+});
 
 
 // Fetch Users Data using Async/Await
-
 // Create the async function:
 
-// async function fetchUsers() {
+async function fetchUsers() {
 
-//     try {
+    try {
+        // Make HTTP request:
+        const response = await fetch(Url);
 
-//         Make HTTP request:
-//         const response = await fetch("https://jsonplaceholder.typicode.com/users");
+        // Convert response into JSON:
+        const data = await response.json();
 
-//         Convert response into JSON:
-//         const data = await response.json();
-
-//         Display users data:
-//         console.log(data);
-//     }
+        // Display users data:
+        console.log(data);
+    }
     
-//     Handle Errors:
+    // Handle Errors:
 
-//     catch(error) {
-//         console.log(error);
-//     }
-// }
+    catch(error) {
+        console.log(error);
+    }
+}
+ 
+// Call the async Function:
 
-// fetchUsers();
+fetchUsers();
+
