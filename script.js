@@ -7,7 +7,7 @@ const Url = "https://jsonplaceholder.typicode.com/users"
 
 fetch(Url)
 
-// Convert response to JSON:
+// Convert response into JSON:
 
 .then((response) => {
     return response.json();
@@ -16,13 +16,14 @@ fetch(Url)
 // Get and display users data:
 
 .then((data) => {
+    console.log("Users Data using .then() and .catch():");
     console.log(data);
 })
 
 // Handle Errors:
 
 .catch((error) => {
-    console.log(error);
+    console.log("Error fetching users:" , error);
 });
 
 
@@ -39,13 +40,14 @@ async function fetchUsers() {
         const data = await response.json();
 
         // Display users data:
+        console.log("Users Data using Async/Await:");
         console.log(data);
     }
     
     // Handle Errors:
 
     catch(error) {
-        console.log(error);
+        console.log("Error fetching users:" , error);
     }
 }
  
